@@ -1,376 +1,514 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Wafa Dakheel | Data Analyst & Trainer</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<title>وفاء دخيل | محللة بيانات ومدربة</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<script>document.documentElement.dir="rtl";document.documentElement.lang="ar";</script>
 <style>
+  @font-face{
+    font-family:'GE SS Two';
+    src:url(data:font/otf;base64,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EZccLoYSANMCAAEABgAIAAoAGgAqADsATABcAG0AfgCQAJMAowCzAMMA1QDlAPUBBQEVASYBNwFHAVcBcAF/AY4BngGuAb0BzQHdAe4CAgITAiQCMwJCAlECYAJvAoACjwKeAq0CvALMAtwC6wL6AxMDLANEA10DdQOEA5IDpwO1A8QD0wPpBAEEEgQkBEIEUARfBG0EfASKBJkEqAS4BMYE1ATiBPAE/gUOBRwFKgU4BUYFVQVkBXIFgAWWBaQFwAXUBe4F/gYWBi0GPQZNBl0GbwZ/Bo4GnwauBrwGzAbaBugG/QcPBywHSgdnB4UHkgedB6cHsAe5B8QHzgfYB+EH7Af3CAEIEAgeCCwINwhLCF8IcgiGCJkIowisCLwIxQjPCNkI4gjsCPUI/wkICRIJHAknCTAJOQlCCUsJVAlfCWwJdQl+CYcJkAmaCaQJrQm2CccJ0AneCewJ+goFChAKGwonCjIKOwpGCk8KWApjCmkKcAp9CpMKqArACtUK4wr0Cv8LCgsSCxwLOAtVC3ILjQupC8UL4gv9DBgMNAxDDE0MVwxhDHYMegyBDMAMzy5udWxsQ1JfNGJlaGluaXRpYWxhcmFiaWN0ZWhpbml0aWFsYXJhYmljdGhlaGluaXRpYWxhcmFiaWNqZWVtaW5pdGlhbGFyYWJpY2hhaGluaXRpYWxhcmFiaWNraGFoaW5pdGlhbGFyYWJpY3NlZW5pbml0aWFsYXJhYmljc2hlZW5pbml0aWFsYXJhYmljXzEzdGFoaW5pdGlhbGFyYWJpY3phaGluaXRpYWxhcmFiaWNhaW5pbml0aWFsYXJhYmljZ2hhaW5pbml0aWFsYXJhYmljZmVoaW5pdGlhbGFyYWJpY3FhZmluaXRpYWxhcmFiaWNrYWZpbml0aWFsYXJhYmljbGFtaW5pdGlhbGFyYWJpY21lZW1pbml0aWFsYXJhYmljbm9vbmluaXRpYWxhcmFiaWNoZWhpbml0aWFsYXJhYmljeWVoaW5pdGlhbGFyYWJpY3llaGhhbXphYWJvdmVtZWRpYWxhcmFiaWNiZWhtZWRpYWxhcmFiaWN0ZWhtZWRpYWxhcmFiaWN0aGVobWVkaWFsYXJhYmljamVlbW1lZGlhbGFyYWJpY2hhaG1lZGlhbGFyYWJpY2toYWhtZWRpYWxhcmFiaWNzZWVubWVkaWFsYXJhYmljc2hhZGRha2FzcmFhcmFiaWNzaGFkZGFrYXNyYXRhbmFyYWJpY2thc2hpZGFhdXRvYXJhYmljc2hlZW5tZWRpYWxhcmFiaWNzYWRtZWRpYWxhcmFiaWNkYWRtZWRpYWxhcmFiaWN0YWhtZWRpYWxhcmFiaWN6YWhtZWRpYWxhcmFiaWNhaW5tZWRpYWxhcmFiaWNnaGFpbm1lZGlhbGFyYWJpY2ZlaG1lZGlhbGFyYWJpY3FhZm1lZGlhbGFyYWJpY2thZm1lZGlhbGFyYWJpY2xhbW1lZGlhbGFyYWJpY21lZW1tZWRpYWxhcmFiaWNub29ubWVkaWFsYXJhYmljaGVobWVkaWFsYXJhYmljeWVobWVkaWFsYXJhYmljYWxlZm1hZGRhYWJvdmVmaW5hbGFyYWJpY2FsZWZoYW16YWFib3ZlZmluYWxhcmFiaWN3YXdoYW16YWFib3ZlZmluYWxhcmFiaWNhbGVmaGFtemFiZWxvd2ZpbmFsYXJhYmljeWVoaGFtemFhYm92ZWZpbmFsYXJhYmljYWxlZmZpbmFsYXJhYmljYmVoZmluYWxhcmFiaWN0ZWhtYXJidXRhZmluYWxhcmFiaWN0ZWhmaW5hbGFyYWJpY3RoZWhmaW5hbGFyYWJpY2plZW1maW5hbGFyYWJpY2RlY2ltYWxzZXBhcmF0b3JhcmFiaWN0aG91c2FuZHNzZXBhcmF0b3JhcmFiaWNzaGFkZGFmYXRoYWFyYWJpY3NoYWRkYWRhbW1hYXJhYmljWGxhbWFsZWZoYW16YWFib3ZlaXNvbGF0ZWRhcmFiaWhhaGZpbmFsYXJhYmlja2hhaGZpbmFsYXJhYmljZGFsZmluYWxhcmFiaWN0aGFsZmluYWxhcmFiaWNyZWhmaW5hbGFyYWJpY3phaW5maW5hbGFyYWJpY3NlZW5maW5hbGFyYWJpY3NoZWVuZmluYWxhcmFiaWNzYWRmaW5hbGFyYWJpY2RhZGZpbmFsYXJhYmljdGFoZmluYWxhcmFiaWN6YWhmaW5hbGFyYWJpY2FpbmZpbmFsYXJhYmljZ2hhaW5maW5hbGFyYWJpY2ZlaGZpbmFsYXJhYmljcWFmZmluYWxhcmFiaWNrYWZmaW5hbGFyYWJpY2xhbWZpbmFsYXJhYmljbWVlbWZpbmFsYXJhYmljbm9vbmZpbmFsYXJhYmljaGVoZmluYWxhcmFiaWN3YXdmaW5hbGFyYWJpY2FsZWZtYWtzdXJhZmluYWxhcmFiaWN5ZWhmaW5hbGFyYWJpY2xhbWFsZWZtYWRkYWFib3ZlZmluYWxhcmFiaWNzaGFkZGFkYW1tYXRhbmFyYWJpY3llaGhhbXphYWJvdmVpbml0aWFsYXJhYmljZGFkaW5pdGlhbGFyYWJpY2FsZWZtYWtzdXJhaW5pdGlhbGFyYWJpY2FsZWZtYWtzdXJhbWVkaWFsYXJhYmljc2FkaW5pdGlhbGFyYWJpY3BlaGluaXRpYWxhcmFiaWNub25icmVha2luZ3NwYWNldGNoZWhpbml0aWFsYXJhYmljdmVoaW5pdGlhbGFyYWJpY3BlaG1lZGlhbGFyYWJpY3RjaGVobWVkaWFsYXJhYmljdmVobWVkaWFsYXJhYmljcGVoZmluYWxhcmFiaWN0Y2hlaGZpbmFsYXJhYmljdmVoZmluYWxhcmFiaWNqZWhmaW5hbGFyYWJpY2xhbWFsZWZpc29sYXRlZGFyYWJpY2xhbWFsZWZmaW5hbGFyYWJpY2xhbWFsZWZoYW16YWFib3ZlZmluYWxhcmFiaWNYbGFtYWxlZmhhbXphYmVsb3dpc29sYXRlZGFyYWJpbGFtYWxlZmhhbXphYmVsb3dmaW5hbGFyYWJpY1hsYW1hbGVmbWFkZGFhYm92ZWlzb2xhdGVkYXJhYmlwZXJjZW50YXJhYmljY29tbWFhcmFiaWN6ZXJvYXJhYmljb25lYXJhYmljdHdvYXJhYmljdGhyZWVhcmFiaWNmb3VyYXJhYmljZml2ZWFyYWJpY3NpeGFyYWJpY3NldmVuYXJhYmljZWlnaHRhcmFiaWNuaW5lYXJhYmljc2VtaWNvbG9uYXJhYmljcXVlc3Rpb25hcmFiaWNhc3Rlcmlza2FyYWJpY2hhbXphYXJhYmljYWxlZm1hZGRhYWJvdmVhcmFiaWNhbGVmaGFtemFhYm92ZWFyYWJpY3dhd2hhbXphYWJvdmVhcmFiaWNhbGVmaGFtemFiZWxvd2FyYWJpY3llaGhhbXphYWJvdmVhcmFiaWNhbGVmYXJhYmljYmVoYXJhYmljdGVobWFyYnV0YWFyYWJpY3RlaGFyYWJpY3RoZWhhcmFiaWNqZWVtYXJhYmljaGFoYXJhYmlja2hhaGFyYWJpY2RhbGFyYWJpY3RoYWxhcmFiaWNyZWhhcmFiaWN6YWluYXJhYmljc2VlbmFyYWJpY3NoZWVuYXJhYmljc2FkYXJhYmljZGFkYXJhYmljdGFoYXJhYmljemFoYXJhYmljYWluYXJhYmljZ2hhaW5hcmFiaWN0YXR3ZWVsYXJhYmljZmVoYXJhYmljcWFmYXJhYmlja2FmYXJhYmljbGFtYXJhYmljbWVlbWFyYWJpY25vb25hcmFiaWNoZWhhcmFiaWN3YXdhcmFiaWNhbGVmbWFrc3VyYWFyYWJpY3llaGFyYWJpY2ZhdGhhdGFuYXJhYmljZGFtbWF0YW5hcmFiaWNrYXNyYXRhbmFyYWJpY2ZhdGhhYXJhYmljZGFtbWFhcmFiaWNrYXNyYWFyYWJpY3NoYWRkYWFyYWJpY3N1a3VuYXJhYmljcGVoYXJhYmljdGNoZWhhcmFiaWN2ZWhhcmFiaWNqZWhhcmFiaWNoeXBoZW5taW51c2RlbGV0ZW5ic3BhY2VhbGxhaGlzb2xhdGVkb3JuYXRlcmlnaHRwYXJlbnRoZXNpc29ybmF0ZWxlZnRwYXJlbnRoZXNpc2FsZWZ3aXRoZmF0aGF0YW5pc29sYXRlZGFsZWZ3aXRoZmF0aGF0YW5maW5hbGFsZWZ3YXNsYWZpbmFsYWxlZndhc2xhaXNvbGF0ZWRyaWdodHRvbGVmdGxlZnR0b3JpZ2h0emVyb2pvaW56ZXJvbm9qb2luZXh0ZW5kZWRhcmFiaWNpbmRpY2RpZ2l0bmluZWV4dGVuZGVkYXJhYmljaW5kaWNkaWdpdGVpZ2h0ZXh0ZW5kZWRhcmFiaWNpbmRpY2RpZ2l0c2V2ZW5leHRlbmRlZGFyYWJpY2luZGljZGlnaXRzaXhleHRlbmRlZGFyYWJpY2luZGljZGlnaXRmaXZlZXh0ZW5kZWRhcmFiaWNpbmRpY2RpZ2l0Zm91cmV4dGVuZGVkYXJhYmljaW5kaWNkaWdpdHRocmVlZXh0ZW5kZWRhcmFiaWNpbmRpY2RpZ2l0dHdvZXh0ZW5kZWRhcmFiaWNpbmRpY2RpZ2l0b25lZXh0ZW5kZWRhcmFiaWNpbmRpY2RpZ2l0emVyb3N1cGVyc2NyaXB0YWxlZm1hZGRhYWJvdmVoYW16YWFib3ZlaGFtemFiZWxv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AAEAAQABAxoAAQABAAEDGAABAAEAAQNmAAEAAQABA5gAAQV+AAMADAAmADAAAwAIAA4AFACWAAIA8gCXAAIA8wCZAAIA9AABAAQAmAACAPMAAQAEAJoAAgDzAAEFTgAGABIAHAAmADAAOgBEAAEABABdAAIAxAABAAQAIwACAMQAAQAEAEEAAgDEAAEABABCAAIAxAABAAQAIgACAMQABQAMABIAGAAeACQAXQACAL8AIwACAMAAQQACAMEAQgACAMIAIgACAMMAAQTWAAMADAAuADgABAAKABAAFgAcAN8AAgC+AJYAAgDyAJcAAgDzAJkAAgD0AAEABACYAAIA8wABAAQAmgACAPMAAQSeAAYAEgAcACYAMAA6AEQAAQAEAF0AAgDEAAEABAAjAAIAxAABAAQAQQACAMQAAQAEAEIAAgDEAAEABAAiAAIAxAAFAAwAEgAYAB4AJABdAAIAvwAjAAIAwABBAAIAwQBCAAIAwgAiAAIAwwABBDoAAgAKACwABAAKABAAFgAcAHYAAgA0AEMAAgA1AHQAAgA3AHAAAgA5AAQACgAQABYAHABcAAIANABzAAIANQB1AAIANwBxAAIAOQABA/QAAQAIAAEABADcAAMALwBYAAED2AACAAoANgAFAAwAFAAaACAAJgDcAAMALwBYAHYAAgA0AEMAAgA1AHQAAgA3AHAAAgA5AAQACgAQABYAHABcAAIANABzAAIANQB1AAIANwBxAAIAOQABA44AAQAIAAEABADgAAIAvgABA2QABgASABwAJgAwADoARAABAAQAXQACAMQAAQAEACMAAgDEAAEABABBAAIAxAABAAQAQgACAMQAAQAEACIAAgDEAAUADAASABgAHgAkAF0AAgC/ACMAAgDAAEEAAgDBAEIAAgDCACIAAgDDAAEDAAACAAoALAAEAAoAEAAWABwAdgACADQAQwACADUAdAACADcAcAACADkABAAKABAAFgAcAFwAAgA0AHMAAgA1AHUAAgA3AHEAAgA5AAECugABAAgAAQAEANwAAwAvAFgAAQKyAAAAAQLOAAAAAgLSACgANAA1ADYANwA4ADkAOgA7ADwAPQA+AEQARQBGAEcASABJAEoASwBMAE0ATgBPAFAAUQBSAFMAVABVAFYAVwBYAFkAWgBbAGsAbABtAG4A4QACAp4AGgAaABsAHAAdAB4AHwAgACEAJQAmACcAKAApACoAKwAsAC0ALgAvADAAMQAyADMAZwBoAGoAAgJkABoAXgAFAAYABwAIAAkACgALAAwAYgBfAA4ADwAQABEAEgATABQAFQAWABcAGAAZAGMAZQBmAAECWAAAAAECAgAoAFYAXABiAGgAbgB4AH4AiACOAJgAogCsALYAwADGAMwA0gDYAOIA7AD2AQABCgEUAR4BKAEyATwBRgFQAVoBZAFuAXQBegGEAY4BmAGiAagAAgCWADQAAgCXADUAAgCYADYAAgCZADcABACaADgAGgBeAAIAmwA5AAQAnAA6ABsABQACAJ0AOwAEAJ4APAAcAAYABACfAD0AHQAHAAQAoAA+AB4ACAAEAKEARAAfAAkABACiAEUAIAAKAAIAowBGAAIApABHAAIApQBIAAIApgBJAAQApwBKACEACwAEAKgASwAlAAwABACpAEwAJgBiAAQAqgBNACcAXwAEAKsATgAoAA4ABACsAE8AKQAPAAQArQBQACoAEAAEAK4AUQArABEABAC0AFIALAASAAQAtQBTAC0AEwAEALYAVAAuABQABAC3AFUALwAVAAQAuABWADAAFgAEALkAVwAxABcABAC6AFgAMgAYAAIAuwBZAAIAvABaAAQAvQBbADMAGQAEAMYAawBnAGMABADHAGwAaABlAAQAyABtAGoAZgACAMwAbgACAOIA4QABAAMAmwC7AL0AAgABAL8AxAAAAAEAAgAVAC8AAQABABUAAQABADkAAgAFAJUArgAAALQAvQAaAMYAyAAkAMwAzAAnAOIA4gAoAAIAAQC+AMUAAAACAAUAlgCuAAAAtAC9ABkAxgDIACMAzADMACYA4gDiACcAAgAHAJoAmgAAAJwAnAABAJ4AogACAKcArgAHALQAugAPAL0AvQAWAMYAyAAXAAIAAgCVAJUAAAC+AMUAAQAAAAEAAAAKAB4ALAABbGF0bgAIAAQAAAAA//8AAQAAAAFrZXJuAAgAAAABAAAAAQAEAAIAAAABAAgAAQDqAAQAAAALACAALgA8AE4AYAB+AJgAqgC0ANIA4AADAIr/iACL/5oAjf+EAAMAiv+IAIv/mgCN/4QABACK/0kAi/+dAIz/zwCN/7IABAA//4gAQP+IAIT/XgCN/6wABwCE/5YAhv/PAIj/1gCJ/7kAi//cAIz/egCN/9YABgCE/7kAiP/VAIn/yACL/88AjP/dAI3/qwAEAIr/gQCL/7kAjP/HAI3/1QACAIr/pACL/88ABwA//6YAQP+mAIb/zwCI/88Aif/BAIz/iACN/7kAAwCK/5YAi/+PAI3/pAACAIr/wACL/88AAgADAD8AQAAAAIQAhAACAIYAjQAD) format('opentype');
+    font-weight:100 900; font-style:normal; font-display:swap;
+  }
+  /* تصميم: صفحة عربية RTL بشبكة ورقية خفيفة؛ وردي وسماوي كما في التصميم الأصلي؛ الخط الوحيد GE SS Two Light والتدرج بالحجم واللون */
   :root{
-    --pink:#e75d9a;
+    --pink:#d9437f;
     --pink-soft:#ffe1ee;
     --pink-mid:#ff9bc4;
-    --sky:#1fa9cf;
+    --sky:#0f87ad;
     --sky-soft:#d6f4ff;
     --sky-mid:#6bd6f2;
     --ink:#241b2b;
-    --ink-soft:#75677f;
-    --cream:#fffaf8;
+    --ink-soft:#6a5c75;
+    --bg:#fffaf8;
+    --card:#ffffff;
     --line:#f0d7e3;
-    --shadow: 0 24px 50px -24px rgba(231,93,154,0.4);
+    --grid:rgba(231,93,154,.06);
+    --dark:#241b2b;
+    --on-dark:#ffffff;
+    --on-dark-soft:#d8cfe0;
+    --star:#f5a524;
+    --shadow:0 24px 50px -26px rgba(231,93,154,.45);
+    --font:'GE SS Two','Space Grotesk','Segoe UI',Tahoma,sans-serif;
   }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --pink:#ff7db0; --pink-soft:#3a2133; --sky:#5fd0f0; --sky-soft:#17323d;
+      --ink:#f6eef4; --ink-soft:#bcaec6; --bg:#17111c; --card:#211a28; --line:#35293d;
+      --grid:rgba(255,125,176,.06); --dark:#0f0a13; --shadow:0 24px 50px -26px rgba(0,0,0,.8);
+      --star:#ffc04d; color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --pink:#ff7db0; --pink-soft:#3a2133; --sky:#5fd0f0; --sky-soft:#17323d;
+    --ink:#f6eef4; --ink-soft:#bcaec6; --bg:#17111c; --card:#211a28; --line:#35293d;
+    --grid:rgba(255,125,176,.06); --dark:#0f0a13; --shadow:0 24px 50px -26px rgba(0,0,0,.8);
+    --star:#ffc04d; color-scheme:dark;
+  }
+
   *{margin:0;padding:0;box-sizing:border-box;}
   html{scroll-behavior:smooth;}
   body{
-    font-family:'Space Grotesk',sans-serif; background:var(--cream); color:var(--ink);
-    background-image:
-      linear-gradient(rgba(231,93,154,0.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(231,93,154,0.05) 1px, transparent 1px);
+    font-family:var(--font); font-synthesis:none; font-weight:400;
+    background-color:var(--bg); color:var(--ink); line-height:1.9;
+    background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
     background-size:42px 42px;
+    padding-block:0;
+    padding-left:max(16px,env(safe-area-inset-left,0px));
+    padding-right:max(16px,env(safe-area-inset-right,0px));
+    overflow-x:hidden;
   }
-  h1,h2,h3{font-family:'Fraunces',serif;}
-  .mono{font-family:'JetBrains Mono',monospace;}
+  h1,h2,h3,h4{font-weight:400;}
+  a{color:inherit;}
+  :focus-visible{outline:2px solid var(--sky); outline-offset:3px; border-radius:6px;}
+  .wrap{max-width:1240px; margin:0 auto;}
+  .num{font-variant-numeric:tabular-nums;}
 
-  nav{
-    position:sticky; top:0; z-index:50; display:flex; align-items:center; justify-content:space-between;
-    padding:20px 6%; background:rgba(255,250,248,0.88); backdrop-filter:blur(10px);
-    border-bottom:1px solid var(--line);
-  }
-  .logo{font-family:'Fraunces',serif; font-weight:700; font-size:1.3rem; color:var(--ink); display:flex; align-items:center; gap:8px;}
-  .logo .sq{width:10px;height:10px;background:var(--pink); display:inline-block;}
-  .logo .sq2{width:10px;height:10px;background:var(--sky); display:inline-block; margin-right:-4px;}
-  nav ul{display:flex; gap:32px; list-style:none;}
-  nav a{text-decoration:none; color:var(--ink); font-weight:500; font-size:.9rem;}
-  nav a:hover{color:var(--pink);}
+  /* NAV */
+  nav{position:sticky; top:env(safe-area-inset-top,0px); z-index:50; margin-inline:-16px; padding:14px 16px;
+    background:color-mix(in srgb,var(--bg) 88%,transparent); backdrop-filter:blur(10px); border-bottom:1px solid var(--line);}
+  body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:60; background:var(--bg);}
+  .nav-in{max-width:1240px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:16px;}
+  .logo{display:flex; align-items:center; gap:10px; font-size:1.25rem; text-decoration:none;}
+  .logo i{display:inline-flex;}
+  .logo i b{width:11px;height:11px;display:block;}
+  .logo i b:first-child{background:var(--pink);}
+  .logo i b:last-child{background:var(--sky); margin-right:-4px;}
+  nav ul{display:flex; gap:28px; list-style:none;}
+  nav ul a{text-decoration:none; font-size:.95rem; color:var(--ink);}
+  nav ul a:hover{color:var(--pink);}
+  .theme-btn{border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:999px; width:40px; height:40px; cursor:pointer; display:grid; place-items:center;}
+  .theme-btn:hover{border-color:var(--pink); color:var(--pink);}
 
   /* HERO */
-  header.hero{
-    display:grid; grid-template-columns:1.15fr .85fr; align-items:center; gap:40px;
-    padding:90px 6% 100px; max-width:1300px; margin:0 auto;
-  }
-  .eyebrow{
-    display:inline-flex; align-items:center; gap:8px; font-family:'JetBrains Mono',monospace; font-size:.78rem;
-    color:var(--sky); background:var(--sky-soft); padding:6px 14px; border-radius:6px; margin-bottom:20px; letter-spacing:.5px;
-  }
-  .eyebrow::before{content:'●'; color:var(--pink); font-size:.6rem;}
-  header.hero h1{font-size:clamp(2.6rem,5.2vw,4.2rem); font-weight:600; line-height:1.08; margin-bottom:20px;}
-  header.hero h1 em{font-style:italic; color:var(--pink); font-weight:500;}
-  .hero-desc{color:var(--ink-soft); font-size:1.08rem; line-height:1.85; max-width:480px; margin-bottom:34px;}
-  .btn-row{display:flex; gap:14px; flex-wrap:wrap;}
-  .btn{padding:14px 30px; border-radius:8px; text-decoration:none; font-weight:600; font-size:.92rem; transition:transform .25s, box-shadow .25s; display:inline-block;}
-  .btn-primary{background:var(--ink); color:#fff;}
+  .hero{display:grid; grid-template-columns:1.1fr .9fr; gap:48px; align-items:center; padding-block:72px 84px;}
+  .eyebrow{display:inline-flex; align-items:center; gap:8px; font-size:.85rem; color:var(--sky); background:var(--sky-soft); padding:4px 16px; border-radius:8px; margin-bottom:22px;}
+  .eyebrow::before{content:''; width:7px; height:7px; border-radius:50%; background:var(--pink);}
+  .hero h1{font-size:clamp(2.2rem,5.4vw,3.9rem); line-height:1.35; margin-bottom:20px; text-wrap:balance;}
+  em{font-style:normal; color:var(--pink);}
+  .hero p.lead{color:var(--ink-soft); font-size:1.12rem; max-width:520px; margin-bottom:32px;}
+  .btn-row{display:flex; gap:12px; flex-wrap:wrap;}
+  .btn{padding:12px 28px; border-radius:10px; text-decoration:none; font-size:1rem; transition:transform .25s,box-shadow .25s,background .25s,color .25s; display:inline-block; border:1.5px solid var(--ink); font-family:inherit; cursor:pointer;}
+  .btn-primary{background:var(--ink); color:var(--bg);}
   .btn-primary:hover{transform:translateY(-3px); box-shadow:var(--shadow);}
-  .btn-outline{border:1.5px solid var(--ink); color:var(--ink); background:transparent;}
-  .btn-outline:hover{background:var(--ink); color:#fff;}
+  .btn-outline{background:transparent; color:var(--ink);}
+  .btn-outline:hover{background:var(--ink); color:var(--bg);}
 
-  /* hero chart illustration */
-  .chart-card{
-    background:#fff; border:1px solid var(--line); border-radius:20px; padding:26px;
-    box-shadow:var(--shadow); position:relative;
-  }
-  .chart-card .cc-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;}
-  .chart-card .cc-title{font-family:'JetBrains Mono',monospace; font-size:.75rem; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.5px;}
-  .cc-dots span{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:5px;}
-  .bars{display:flex; align-items:flex-end; gap:12px; height:150px; margin-bottom:10px;}
-  .bars .bar{flex:1; border-radius:6px 6px 0 0; background:linear-gradient(180deg,var(--pink-mid),var(--pink)); position:relative; animation:grow 1.2s ease-out forwards; transform-origin:bottom; transform:scaleY(0);}
-  .bars .bar:nth-child(even){background:linear-gradient(180deg,var(--sky-mid),var(--sky));}
-  .bars .bar:nth-child(1){animation-delay:.1s;} .bars .bar:nth-child(2){animation-delay:.2s;}
-  .bars .bar:nth-child(3){animation-delay:.3s;} .bars .bar:nth-child(4){animation-delay:.4s;}
-  .bars .bar:nth-child(5){animation-delay:.5s;} .bars .bar:nth-child(6){animation-delay:.6s;}
-  @keyframes grow{to{transform:scaleY(1);}}
-  .cc-foot{display:flex; justify-content:space-between; font-family:'JetBrains Mono',monospace; font-size:.72rem; color:var(--ink-soft); border-top:1px dashed var(--line); padding-top:12px;}
-  .cc-foot b{color:var(--pink); font-size:1.1rem; font-family:'Fraunces',serif;}
+  .score-card{background:var(--card); border:1px solid var(--line); border-radius:22px; padding:28px; box-shadow:var(--shadow);}
+  .sc-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; font-size:.85rem; color:var(--ink-soft);}
+  .sc-dots span{display:inline-block; width:8px;height:8px;border-radius:50%; margin-left:5px;}
+  .sc-body{display:grid; grid-template-columns:auto 1fr; gap:24px; align-items:center;}
+  .ring{position:relative; width:150px; height:150px;}
+  .ring svg{width:100%; height:100%; transform:rotate(-90deg);}
+  .ring .trk{stroke:var(--pink-soft);}
+  .ring .val{stroke:var(--pink); stroke-linecap:round; transition:stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1);}
+  .ring .center{position:absolute; inset:0; display:grid; place-content:center; text-align:center; line-height:1.25;}
+  .ring .center b{font-weight:400; font-size:2.1rem;}
+  .ring .center small{font-size:.75rem; color:var(--ink-soft);}
+  .sc-side{display:flex; flex-direction:column; gap:14px;}
+  .sc-side .big{font-size:2.4rem; line-height:1;}
+  .stars{display:inline-flex; gap:2px; direction:ltr;}
+  .stars svg{width:17px;height:17px;}
+  .mini-bars{display:flex; align-items:flex-end; gap:6px; height:46px; margin-top:4px;}
+  .mini-bars i{flex:1; border-radius:4px 4px 0 0; background:linear-gradient(180deg,var(--pink-mid),var(--pink));}
+  .mini-bars i:nth-child(even){background:linear-gradient(180deg,var(--sky-mid),var(--sky));}
+  .sc-foot{display:flex; justify-content:space-between; border-top:1px dashed var(--line); margin-top:20px; padding-top:12px; font-size:.82rem; color:var(--ink-soft);}
 
-  section{padding:100px 6%; max-width:1300px; margin:0 auto;}
-  .label{font-family:'JetBrains Mono',monospace; font-size:.78rem; color:var(--sky); letter-spacing:1px; text-transform:uppercase; margin-bottom:14px; display:block;}
-  .sec-title{font-size:clamp(1.9rem,4vw,2.6rem); font-weight:600; margin-bottom:18px;}
-  .sec-title em{color:var(--pink); font-style:italic; font-weight:500;}
-  .sec-sub{color:var(--ink-soft); max-width:600px; margin-bottom:56px; line-height:1.85;}
+  /* STATS STRIP */
+  .strip{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:18px; overflow:hidden; margin-bottom:24px;}
+  .strip div{background:var(--card); padding:26px 20px; text-align:center;}
+  .strip b{display:block; font-weight:400; font-size:2.2rem; line-height:1.2; color:var(--ink);}
+  .strip b sup{font-size:1rem; color:var(--pink); margin-inline-start:2px;}
+  .strip span{font-size:.9rem; color:var(--ink-soft);}
+
+  section{padding-block:84px 24px;}
+  .label{display:block; font-size:.9rem; color:var(--sky); margin-bottom:8px;}
+  .sec-title{font-size:clamp(1.8rem,4vw,2.6rem); line-height:1.4; margin-bottom:12px; text-wrap:balance;}
+  .sec-sub{color:var(--ink-soft); max-width:620px; margin-bottom:44px;}
 
   /* ABOUT */
-  .about-grid{display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:start;}
-  .about-text{color:var(--ink-soft); line-height:2; font-size:1.05rem;}
-  .about-text strong{color:var(--ink);}
-  .stat-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
-  .stat{background:#fff; border:1px solid var(--line); border-radius:16px; padding:24px; text-align:center;}
-  .stat .num{font-family:'Fraunces',serif; font-weight:700; font-size:1.9rem; color:var(--ink);}
-  .stat .lbl{font-family:'JetBrains Mono',monospace; font-size:.7rem; color:var(--ink-soft); margin-top:6px; text-transform:uppercase; letter-spacing:.4px;}
+  .about-grid{display:grid; grid-template-columns:1.2fr 1fr; gap:56px; align-items:start;}
+  .about-text{color:var(--ink-soft); font-size:1.1rem; line-height:2.1;}
+  .about-text strong{font-weight:400; color:var(--ink); background:linear-gradient(transparent 62%,var(--pink-soft) 62%);}
+  .tool-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  .tool{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:22px 18px; text-align:center;}
+  .tool .ic{width:46px;height:46px;margin:0 auto 10px; border-radius:12px; display:grid; place-items:center; background:var(--sky-soft); color:var(--sky);}
+  .tool:nth-child(even) .ic{background:var(--pink-soft); color:var(--pink);}
+  .tool .ic svg{width:24px;height:24px;}
+  .tool b{display:block; font-weight:400; font-size:1.2rem; line-height:1.4;}
+  .tool small{font-size:.8rem; color:var(--ink-soft);}
 
   /* SKILLS */
-  .skills-row{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:16px; overflow:hidden;}
-  .skill-cell{background:#fff; padding:28px 24px; transition:background .25s;}
+  .skills-row{display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:16px; overflow:hidden;}
+  .skill-cell{background:var(--card); padding:26px 22px; transition:background .25s;}
   .skill-cell:hover{background:var(--pink-soft);}
-  .skill-cell .sk-idx{font-family:'JetBrains Mono',monospace; font-size:.75rem; color:var(--pink); margin-bottom:10px;}
-  .skill-cell h3{font-size:1.1rem; font-weight:600; margin-bottom:6px;}
-  .skill-cell p{color:var(--ink-soft); font-size:.85rem; line-height:1.6;}
+  .skill-cell h3{font-size:1.15rem; margin-bottom:4px; line-height:1.5;}
+  .skill-cell p{color:var(--ink-soft); font-size:.88rem; line-height:1.7;}
+  .skill-cell .ic{width:22px;height:22px;color:var(--pink); margin-bottom:10px;}
 
   /* COURSES */
-  .courses-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:24px;}
-  .course-card{
-    background:#fff; border:1px solid var(--line); border-radius:18px; overflow:hidden;
-    display:flex; flex-direction:column; transition:transform .25s, box-shadow .25s;
-  }
+  .filters{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:28px;}
+  .chip{border:1px solid var(--line); background:var(--card); color:var(--ink); font-family:inherit; font-size:.9rem; padding:6px 18px; border-radius:999px; cursor:pointer; transition:all .2s;}
+  .chip:hover{border-color:var(--pink);}
+  .chip[aria-pressed="true"]{background:var(--ink); color:var(--bg); border-color:var(--ink);}
+  .courses-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr)); gap:22px;}
+  .course-card{background:var(--card); border:1px solid var(--line); border-radius:20px; overflow:hidden; display:flex; flex-direction:column; transition:transform .25s,box-shadow .25s; min-width:0;}
   .course-card:hover{transform:translateY(-6px); box-shadow:var(--shadow);}
-  .course-thumb{width:100%; aspect-ratio:4/3; overflow:hidden; background:var(--sky-soft);}
-  .course-thumb img{width:100%; height:100%; object-fit:cover; display:block; transition:transform .4s;}
-  .course-card:hover .course-thumb img{transform:scale(1.05);}
-  .course-body{padding:24px; display:flex; flex-direction:column; gap:14px; flex:1;}
-  .course-badge{
-    align-self:flex-start; font-family:'JetBrains Mono',monospace; font-size:.7rem;
-    color:var(--sky); background:var(--sky-soft); padding:5px 12px; border-radius:20px; text-transform:uppercase; letter-spacing:.4px;
-  }
-  .course-card h3{font-size:1.15rem; font-weight:600; line-height:1.4;}
-  .course-topics{list-style:none; display:flex; flex-direction:column; gap:6px;}
-  .course-topics li{color:var(--ink-soft); font-size:.85rem; line-height:1.6; padding-right:16px; position:relative;}
-  .course-topics li::before{content:'—'; position:absolute; right:0; color:var(--pink);}
-  .course-meta{
-    display:flex; flex-wrap:wrap; gap:8px; margin-top:auto; padding-top:14px; border-top:1px dashed var(--line);
-    font-family:'JetBrains Mono',monospace; font-size:.72rem; color:var(--ink-soft);
-  }
-  .course-meta span{background:var(--pink-soft); color:var(--pink); padding:4px 10px; border-radius:6px;}
+  .course-card[hidden]{display:none;}
+  .course-top{position:relative; aspect-ratio:16/8; display:grid; place-items:center; overflow:hidden;}
+  .course-top.t-pink{background:linear-gradient(135deg,var(--pink-soft),var(--pink-mid));}
+  .course-top.t-sky{background:linear-gradient(135deg,var(--sky-soft),var(--sky-mid));}
+  .course-top svg.bgmark{position:absolute; inset:auto auto -22px -18px; width:130px; height:130px; opacity:.28; color:#fff;}
+  .course-top .big-ic{width:62px;height:62px; background:#fff; color:var(--ink); border-radius:18px; display:grid; place-items:center; box-shadow:0 12px 24px -12px rgba(0,0,0,.35);}
+  .big-ic svg{width:32px;height:32px;}
+  .course-top .tag{position:absolute; top:14px; right:14px; background:rgba(255,255,255,.92); color:#241b2b; font-size:.78rem; padding:2px 12px; border-radius:999px;}
+  .course-body{padding:22px; display:flex; flex-direction:column; gap:14px; flex:1;}
+  .course-body h3{font-size:1.2rem; line-height:1.6;}
+  .rate-line{display:flex; align-items:center; gap:10px; font-size:.9rem; color:var(--ink-soft);}
+  .rate-line b{font-weight:400; color:var(--ink); font-size:1.1rem;}
+  .topics{list-style:none; display:flex; flex-direction:column; gap:4px;}
+  .topics li{color:var(--ink-soft); font-size:.88rem; line-height:1.7; padding-right:18px; position:relative;}
+  .topics li::before{content:''; position:absolute; right:0; top:.75em; width:8px; height:2px; background:var(--pink);}
+  .sat{margin-top:auto; padding-top:14px; border-top:1px dashed var(--line);}
+  .sat-head{display:flex; justify-content:space-between; font-size:.85rem; color:var(--ink-soft); margin-bottom:6px;}
+  .sat-head b{font-weight:400; color:var(--pink);}
+  .meter{height:8px; border-radius:99px; background:var(--pink-soft); overflow:hidden;}
+  .meter i{display:block; height:100%; border-radius:99px; background:linear-gradient(270deg,var(--pink),var(--sky)); width:0; transition:width 1.2s cubic-bezier(.2,.8,.2,1);}
+  .meta{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; font-size:.78rem;}
+  .meta span{background:var(--pink-soft); color:var(--pink); padding:1px 10px; border-radius:6px;}
+
+  /* SATISFACTION */
+  .sat-grid{display:grid; grid-template-columns:1fr 1.15fr; gap:22px;}
+  .panel{background:var(--card); border:1px solid var(--line); border-radius:22px; padding:30px; min-width:0;}
+  .panel h3{font-size:1.2rem; margin-bottom:20px;}
+  .dist{display:flex; flex-direction:column; gap:12px;}
+  .dist-row{display:grid; grid-template-columns:44px 1fr 46px; align-items:center; gap:12px; font-size:.9rem; color:var(--ink-soft);}
+  .dist-row .n{display:flex; align-items:center; gap:4px; color:var(--ink);}
+  .dist-row .n svg{width:14px;height:14px;}
+  .dist-row .tr{height:10px; border-radius:99px; background:var(--pink-soft); overflow:hidden;}
+  .dist-row .tr i{display:block; height:100%; width:0; background:var(--star); border-radius:99px; transition:width 1.2s cubic-bezier(.2,.8,.2,1);}
+  .dist-row .p{text-align:left;}
+  .per-course{display:flex; flex-direction:column; gap:18px;}
+  .pc-row .top{display:flex; justify-content:space-between; font-size:.95rem; margin-bottom:6px; gap:12px;}
+  .pc-row .top span:last-child{color:var(--pink);}
+  .pc-row .meter i{background:linear-gradient(270deg,var(--sky),var(--pink));}
+  .pc-row:nth-child(even) .meter i{background:linear-gradient(270deg,var(--pink),var(--sky));}
+
+  /* TESTIMONIALS */
+  .sample-note{display:inline-flex; align-items:center; gap:8px; font-size:.82rem; color:var(--ink-soft); background:var(--card); border:1px dashed var(--line); padding:2px 14px; border-radius:999px; margin-bottom:20px;}
+  .t-grid{columns:3 300px; column-gap:20px;}
+  .t-card{break-inside:avoid; background:var(--card); border:1px solid var(--line); border-radius:20px; padding:26px; margin-bottom:20px; position:relative; transition:transform .25s,box-shadow .25s;}
+  .t-card:hover{transform:translateY(-4px); box-shadow:var(--shadow);}
+  .t-card .q{position:absolute; top:14px; left:20px; width:36px; height:36px; color:var(--pink-soft);}
+  .t-card .stars{margin-bottom:12px;}
+  .t-card p{color:var(--ink); font-size:1rem; line-height:2; margin-bottom:18px;}
+  .t-card .who{display:flex; align-items:center; gap:12px; padding-top:14px; border-top:1px dashed var(--line);}
+  .av{width:44px;height:44px;border-radius:50%; display:grid; place-items:center; color:#fff; font-size:1.1rem; flex:none; background:var(--pink);}
+  .av.s{background:var(--sky);}
+  .who b{display:block; font-weight:400; line-height:1.4;}
+  .who small{font-size:.8rem; color:var(--ink-soft); line-height:1.5; display:block;}
+  .who .ctag{margin-inline-start:auto; font-size:.72rem; background:var(--sky-soft); color:var(--sky); padding:1px 10px; border-radius:999px; white-space:nowrap;}
 
   /* PROJECTS */
-  .projects-list{display:flex; flex-direction:column; border-top:1px solid var(--line);}
-  .proj-row{display:grid; grid-template-columns:60px 1fr 200px 140px; gap:20px; align-items:center; padding:28px 10px; border-bottom:1px solid var(--line); transition:background .25s;}
-  .proj-row:hover{background:#fff;}
-  .proj-num{font-family:'JetBrains Mono',monospace; color:var(--pink); font-size:.9rem;}
-  .proj-name{font-weight:600; font-size:1.15rem; margin-bottom:4px;}
-  .proj-desc{color:var(--ink-soft); font-size:.88rem; line-height:1.6;}
-  .proj-tag{font-family:'JetBrains Mono',monospace; font-size:.72rem; color:var(--sky); background:var(--sky-soft); padding:5px 12px; border-radius:20px; justify-self:start;}
-  .proj-arrow{justify-self:end; font-size:1.3rem; color:var(--ink-soft); transition:transform .25s, color .25s;}
+  .projects-list{border-top:1px solid var(--line);}
+  .proj-row{display:grid; grid-template-columns:56px 1fr 190px 40px; gap:18px; align-items:center; padding:26px 10px; border-bottom:1px solid var(--line); transition:background .25s;}
+  .proj-row:hover{background:var(--card);}
+  .proj-num{color:var(--pink); font-size:.95rem;}
+  .proj-name{font-size:1.2rem; line-height:1.5;}
+  .proj-desc{color:var(--ink-soft); font-size:.92rem; line-height:1.8;}
+  .proj-tag{font-size:.8rem; color:var(--sky); background:var(--sky-soft); padding:2px 14px; border-radius:999px; justify-self:start;}
+  .proj-arrow{justify-self:end; width:22px; color:var(--ink-soft); transition:transform .25s,color .25s;}
   .proj-row:hover .proj-arrow{transform:translateX(-6px); color:var(--pink);}
 
   /* CONTACT */
-  #contact{text-align:center; padding-bottom:60px;}
-  .contact-box{
-    background:var(--ink); border-radius:28px; padding:70px 40px; color:#fff; position:relative; overflow:hidden;
-  }
-  .contact-box::before{content:'';position:absolute; width:300px;height:300px;background:var(--pink); border-radius:50%; filter:blur(90px); opacity:.35; top:-100px; left:-80px;}
-  .contact-box::after{content:'';position:absolute; width:280px;height:280px;background:var(--sky); border-radius:50%; filter:blur(90px); opacity:.35; bottom:-100px; right:-80px;}
-  .contact-box h2{position:relative; font-size:clamp(1.8rem,4vw,2.6rem); font-weight:600; margin-bottom:14px;}
-  .contact-box p{position:relative; color:#d8cfe0; margin-bottom:34px;}
-  .social-row{position:relative; display:flex; justify-content:center; gap:14px; flex-wrap:wrap;}
-  .social-row a{background:rgba(255,255,255,.1); color:#fff; text-decoration:none; font-weight:600; font-size:.9rem; padding:12px 24px; border-radius:8px; border:1px solid rgba(255,255,255,.25); transition:all .25s;}
-  .social-row a:hover{background:#fff; color:var(--ink);}
-
-  footer{text-align:center; padding:30px 6%; color:var(--ink-soft); font-size:.8rem; font-family:'JetBrains Mono',monospace;}
+  #contact{text-align:center; padding-bottom:48px;}
+  .contact-box{background:var(--dark); color:var(--on-dark); border-radius:28px; padding:68px 28px; position:relative; overflow:hidden;}
+  .contact-box::before,.contact-box::after{content:''; position:absolute; width:300px;height:300px;border-radius:50%; filter:blur(90px); opacity:.38;}
+  .contact-box::before{background:var(--pink); top:-110px; right:-80px;}
+  .contact-box::after{background:var(--sky); bottom:-110px; left:-80px;}
+  .contact-box>*{position:relative;}
+  .contact-box h2{font-size:clamp(1.8rem,4vw,2.6rem); margin-bottom:10px; line-height:1.4;}
+  .contact-box p{color:var(--on-dark-soft); margin-bottom:28px;}
+  .social-row{display:flex; justify-content:center; gap:12px; flex-wrap:wrap;}
+  .social-row a{background:rgba(255,255,255,.1); color:#fff; text-decoration:none; padding:10px 26px; border-radius:10px; border:1px solid rgba(255,255,255,.25); transition:all .25s;}
+  .social-row a:hover{background:#fff; color:#241b2b;}
+  .mail{margin-top:22px; font-size:.95rem; color:var(--on-dark-soft); user-select:all; direction:ltr; unicode-bidi:isolate;}
+  footer{text-align:center; padding:26px 0 calc(26px + env(safe-area-inset-bottom,0px)); color:var(--ink-soft); font-size:.85rem;}
 
   @media(max-width:900px){
-    header.hero{grid-template-columns:1fr;}
-    .about-grid{grid-template-columns:1fr;}
-    .proj-row{grid-template-columns:40px 1fr; row-gap:8px;}
-    .proj-tag,.proj-arrow{display:none;}
+    .hero,.about-grid,.sat-grid{grid-template-columns:1fr;}
+    .strip{grid-template-columns:repeat(2,1fr);}
     nav ul{display:none;}
+    .proj-row{grid-template-columns:36px 1fr; row-gap:6px;}
+    .proj-tag{grid-column:2;} .proj-arrow{display:none;}
+    .hero{padding-block:48px 56px;}
+    section{padding-block:60px 16px;}
+  }
+  @media(max-width:420px){
+    .sc-body{grid-template-columns:1fr; justify-items:center; text-align:center;}
+    .sc-side{align-items:center;}
+    .panel{padding:22px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important; animation:none!important; scroll-behavior:auto;}
   }
 </style>
-</head>
-<body>
 
-<nav>
-  <div class="logo"><span class="sq"></span><span class="sq2"></span>&nbsp;Wafa Dakheel</div>
-  <ul>
-    <li><a href="#about">About</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#courses">Courses</a></li>
-    <li><a href="roadmap.html">Roadmap</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z" fill="currentColor"/></symbol>
+    <symbol id="i-excel" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 9.5h16M4 14.5h16M9.5 4v16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-bi" viewBox="0 0 24 24"><path d="M5 20V12M10 20V5M15 20v-9M20 20V8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-sql" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="i-py" viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-train" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 20c.4-3.6 2.7-5.5 6-5.5s5.6 1.9 6 5.5M16 5.2a3 3 0 010 5.6M18 14.8c1.8.7 2.8 2.4 3 5.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-story" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 9h8M8 12.5h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-quote" viewBox="0 0 24 24"><path d="M3 21c0-6 1-10 5-14l2 1.5C8 11 8 12.5 8 14h4v7zM14 21c0-6 1-10 5-14l2 1.5c-2 3-2 4.500-2 6.500h4v7z" fill="currentColor"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5m6-6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.500z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<nav aria-label="التنقل الرئيسي">
+  <div class="nav-in">
+    <a class="logo" href="#top"><i><b></b><b></b></i>وفاء دخيل</a>
+    <ul>
+      <li><a href="#about">نبذة</a></li>
+      <li><a href="#skills">المهارات</a></li>
+      <li><a href="#courses">الدورات</a></li>
+      <li><a href="#satisfaction">رضا المتدربين</a></li>
+      <li><a href="#reviews">التعليقات</a></li>
+      <li><a href="#projects">المشاريع</a></li>
+      <li><a href="#contact">تواصل</a></li>
+    </ul>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="تبديل الوضع الليلي"><svg width="20" height="20"><use href="#i-moon"/></svg></button>
+  </div>
 </nav>
 
-<header class="hero">
-  <div>
-    <div class="eyebrow">DATA ANALYST &amp; TRAINER</div>
-    <h1>I turn <em>raw data</em><br>into clear decisions.</h1>
-    <p class="hero-desc">Specializing in Excel, Power BI and SQL — I help businesses and teams
-      make smarter, data-driven decisions, and coach people to become confident with their own numbers.</p>
-    <div class="btn-row">
-      <a href="#projects" class="btn btn-primary">View Projects</a>
-      <a href="#contact" class="btn btn-outline">Get In Touch</a>
-    </div>
-  </div>
-  <div class="chart-card">
-    <div class="cc-head">
-      <span class="cc-title">Quarterly Revenue</span>
-      <span class="cc-dots"><span style="background:var(--pink)"></span><span style="background:var(--sky)"></span></span>
-    </div>
-    <div class="bars">
-      <div class="bar" style="height:45%"></div>
-      <div class="bar" style="height:65%"></div>
-      <div class="bar" style="height:38%"></div>
-      <div class="bar" style="height:82%"></div>
-      <div class="bar" style="height:58%"></div>
-      <div class="bar" style="height:95%"></div>
-    </div>
-    <div class="cc-foot">
-      <span>JAN&nbsp;&nbsp;&nbsp;FEB&nbsp;&nbsp;&nbsp;MAR&nbsp;&nbsp;&nbsp;APR&nbsp;&nbsp;&nbsp;MAY&nbsp;&nbsp;&nbsp;JUN</span>
-      <span><b>+42%</b> YoY</span>
-    </div>
-  </div>
-</header>
-
-<section id="about">
-  <span class="label">// About</span>
-  <h2 class="sec-title">Making numbers <em>speak</em></h2>
-  <div class="about-grid">
-    <div class="about-text">
-      I am a <strong>Data Analyst and Trainer</strong> specializing in Excel, Power BI, and SQL.
-      I help businesses and teams make smarter decisions with data-driven insights — from cleaning
-      messy datasets to building dashboards that turn numbers into a story people can act on.
-      <br><br>
-      Beyond analysis, I enjoy <strong>training and coaching teams</strong> to become more confident
-      and capable with their own data.
-    </div>
-    <div class="stat-grid">
-      <div class="stat"><div class="num">Excel</div><div class="lbl">Formulas · Pivots</div></div>
-      <div class="stat"><div class="num">Power BI</div><div class="lbl">Dashboards · DAX</div></div>
-      <div class="stat"><div class="num">SQL</div><div class="lbl">Queries · Data Mgmt</div></div>
-      <div class="stat"><div class="num">Training</div><div class="lbl">Coaching Teams</div></div>
-    </div>
-  </div>
-</section>
-
-<section id="skills">
-  <span class="label">// Skills</span>
-  <h2 class="sec-title">Tools I work <em>with</em></h2>
-  <p class="sec-sub">A blend of technical, analytical, and teaching skills used to turn data into decisions.</p>
-  <div class="skills-row">
-    <div class="skill-cell"><div class="sk-idx">01</div><h3>Excel</h3><p>Advanced Formulas, Pivot Tables, Power Pivot</p></div>
-    <div class="skill-cell"><div class="sk-idx">02</div><h3>Power BI</h3><p>Dashboards, DAX, Reports</p></div>
-    <div class="skill-cell"><div class="sk-idx">03</div><h3>SQL</h3><p>Queries, Data Management, Analysis</p></div>
-    <div class="skill-cell"><div class="sk-idx">04</div><h3>Data Visualization</h3><p>Dashboard Design & Storytelling</p></div>
-    <div class="skill-cell"><div class="sk-idx">05</div><h3>Training &amp; Coaching</h3><p>Upskilling teams on data tools</p></div>
-  </div>
-</section>
-
-<section id="courses">
-  <span class="label">// Courses &amp; Training</span>
-  <h2 class="sec-title">Courses I've <em>taught</em></h2>
-  <p class="sec-sub">Training sessions I've delivered on data analysis, reporting, and business intelligence tools.</p>
-  <div class="courses-grid">
-
-    <div class="course-card">
-      <div class="course-thumb"><img src="course-excel-analysis.jpg" alt="Professional Data Analysis Using Excel poster" loading="lazy"></div>
-      <div class="course-body">
-        <span class="course-badge">Excel</span>
-        <h3>Professional Data Analysis Using Excel</h3>
-        <ul class="course-topics">
-          <li>Introduction to data analysis</li>
-          <li>Understanding big data concepts and types</li>
-          <li>Exploratory Data Analysis (EDA)</li>
-          <li>Excel data analysis workflow &amp; tools (functions, Pivot Tables, charts)</li>
-          <li>Correlation analysis between variables</li>
-        </ul>
-        <div class="course-meta">
-          <span>Free · Live via Zoom</span>
-          <span>King Fahd Public Library, Jeddah</span>
-        </div>
+<div class="wrap" id="top">
+  <header class="hero">
+    <div>
+      <div class="eyebrow">محللة بيانات ومدربة</div>
+      <h1>أحوّل <em>البيانات الخام</em><br>إلى قرارات واضحة.</h1>
+      <p class="lead">أتخصص في Excel وPower BI وSQL. أساعد الشركات والفرق على اتخاذ قرارات مبنية على البيانات، وأدرّب المتعلمين ليثقوا بأرقامهم.</p>
+      <div class="btn-row">
+        <a href="#courses" class="btn btn-primary">استعرض الدورات</a>
+        <a href="#reviews" class="btn btn-outline">آراء المتدربين</a>
       </div>
     </div>
 
-    <div class="course-card">
-      <div class="course-thumb"><img src="course-powerbi.jpg" alt="Data Analysis Skills Using Power BI poster" loading="lazy"></div>
-      <div class="course-body">
-        <span class="course-badge">Power BI</span>
-        <h3>Data Analysis Skills Using Power BI</h3>
-        <ul class="course-topics">
-          <li>Introduction to Power BI &amp; its components</li>
-          <li>Connecting &amp; importing data</li>
-          <li>Data exploration &amp; cleaning with Power Query</li>
-          <li>Data modeling &amp; building relationships</li>
-          <li>DAX fundamentals</li>
-          <li>Full applied project</li>
-        </ul>
-        <div class="course-meta">
-          <span>Free · Live via Zoom</span>
-          <span>King Fahd Public Library, Jeddah</span>
+    <div class="score-card" aria-label="ملخص رضا المتدربين">
+      <div class="sc-head"><span>رضا المتدربين عن الدورات</span><span class="sc-dots"><span style="background:var(--pink)"></span><span style="background:var(--sky)"></span></span></div>
+      <div class="sc-body">
+        <div class="ring">
+          <svg viewBox="0 0 120 120"><circle class="trk" cx="60" cy="60" r="52" fill="none" stroke-width="11"/><circle class="val" id="ringVal" cx="60" cy="60" r="52" fill="none" stroke-width="11" stroke-dasharray="326.7" stroke-dashoffset="326.7"/></svg>
+          <div class="center"><b class="num" id="ringNum">96%</b><small>راضون جدًا</small></div>
+        </div>
+        <div class="sc-side">
+          <div><span class="big num" id="avgNum">4.8</span> <small style="color:var(--ink-soft)">من 5</small></div>
+          <div class="stars" id="heroStars"></div>
+          <div class="mini-bars" aria-hidden="true"><i style="height:48%"></i><i style="height:62%"></i><i style="height:55%"></i><i style="height:78%"></i><i style="height:70%"></i><i style="height:96%"></i></div>
         </div>
       </div>
+      <div class="sc-foot"><span>تقييمات الدورات الأربع</span><span class="num" id="reviewTotal"></span></div>
     </div>
+  </header>
 
-    <div class="course-card">
-      <div class="course-thumb"><img src="course-excel-reports.jpg" alt="Report Preparation Using Excel poster" loading="lazy"></div>
-      <div class="course-body">
-        <span class="course-badge">Excel</span>
-        <h3>Report Preparation Using Excel</h3>
-        <ul class="course-topics">
-          <li>Organizing data in Excel for reporting</li>
-          <li>Analyzing data using Excel tools</li>
-          <li>Building clear, professional reports</li>
-          <li>Charts &amp; dashboards</li>
-          <li>Automating reports to save time and effort</li>
-        </ul>
-        <div class="course-meta">
-          <span>Free · Live via Zoom</span>
-          <span>King Fahd Public Library, Jeddah</span>
-        </div>
+  <div class="strip" id="strip"></div>
+
+  <section id="about">
+    <span class="label">نبذة</span>
+    <h2 class="sec-title">أجعل الأرقام <em>تتحدث</em></h2>
+    <div class="about-grid">
+      <div class="about-text">
+        أنا <strong>محللة بيانات ومدربة</strong> متخصصة في Excel وPower BI وSQL. أساعد الشركات والفرق على اتخاذ قرارات أذكى بالاعتماد على البيانات، من تنظيف الجداول الفوضوية إلى بناء لوحات معلومات تحوّل الأرقام إلى قصة يمكن العمل بها.
+        <br><br>
+        وإلى جانب التحليل، أحب <strong>تدريب الفرق وتمكينها</strong> لتصبح أكثر ثقة وقدرة في التعامل مع بياناتها.
+      </div>
+      <div class="tool-grid">
+        <div class="tool"><div class="ic"><svg><use href="#i-excel"/></svg></div><b>Excel</b><small>المعادلات والجداول المحورية</small></div>
+        <div class="tool"><div class="ic"><svg><use href="#i-bi"/></svg></div><b>Power BI</b><small>لوحات المعلومات وDAX</small></div>
+        <div class="tool"><div class="ic"><svg><use href="#i-sql"/></svg></div><b>SQL</b><small>الاستعلامات وإدارة البيانات</small></div>
+        <div class="tool"><div class="ic"><svg><use href="#i-train"/></svg></div><b>التدريب</b><small>تمكين الفرق بالبيانات</small></div>
       </div>
     </div>
+  </section>
 
-    <div class="course-card">
-      <div class="course-thumb"><img src="course-stats-ai.jpg" alt="Statistics for Data Science and AI poster" loading="lazy"></div>
-      <div class="course-body">
-        <span class="course-badge">Python · Statistics</span>
-        <h3>Statistics for Data Science &amp; AI</h3>
-        <ul class="course-topics">
-          <li>Statistics behind data science and AI</li>
-          <li>How to let the numbers "speak" and drive smart decisions</li>
-          <li>In-depth data analysis</li>
-          <li>The math foundations behind AI algorithms</li>
-          <li>Includes exercises, a project bank, and 25 hands-on tasks</li>
-        </ul>
-        <div class="course-meta">
-          <span>Self-paced · Career track</span>
-          <span>By Wafa Dakheel</span>
-        </div>
+  <section id="skills">
+    <span class="label">المهارات</span>
+    <h2 class="sec-title">الأدوات التي <em>أعمل بها</em></h2>
+    <p class="sec-sub">مزيج من المهارات التقنية والتحليلية والتدريبية لتحويل البيانات إلى قرارات.</p>
+    <div class="skills-row">
+      <div class="skill-cell"><svg class="ic"><use href="#i-excel"/></svg><h3>Excel</h3><p>المعادلات المتقدمة، الجداول المحورية، Power Pivot</p></div>
+      <div class="skill-cell"><svg class="ic"><use href="#i-bi"/></svg><h3>Power BI</h3><p>لوحات المعلومات، DAX، التقارير</p></div>
+      <div class="skill-cell"><svg class="ic"><use href="#i-sql"/></svg><h3>SQL</h3><p>الاستعلامات، إدارة البيانات، التحليل</p></div>
+      <div class="skill-cell"><svg class="ic"><use href="#i-story"/></svg><h3>تصوير البيانات</h3><p>تصميم اللوحات وسرد القصة بالأرقام</p></div>
+      <div class="skill-cell"><svg class="ic"><use href="#i-train"/></svg><h3>التدريب والتوجيه</h3><p>رفع مهارة الفرق في أدوات البيانات</p></div>
+    </div>
+  </section>
+
+  <section id="courses">
+    <span class="label">الدورات والتدريب</span>
+    <h2 class="sec-title">دورات <em>قدّمتها</em></h2>
+    <p class="sec-sub">دورات تدريبية قدّمتها في تحليل البيانات وإعداد التقارير وأدوات ذكاء الأعمال، مع تقييم المتدربين لكل دورة.</p>
+    <div class="filters" id="filters" role="group" aria-label="تصفية الدورات"></div>
+    <div class="courses-grid" id="coursesGrid"></div>
+  </section>
+
+  <section id="satisfaction">
+    <span class="label">رضا المتدربين</span>
+    <h2 class="sec-title">ماذا يقول <em>الأرقام</em></h2>
+    <p class="sec-sub">توزيع التقييمات ومعدل الرضا لكل دورة على حدة.</p>
+    <div class="sat-grid">
+      <div class="panel">
+        <h3>توزيع التقييمات</h3>
+        <div class="dist" id="dist"></div>
+      </div>
+      <div class="panel">
+        <h3>معدل الرضا حسب الدورة</h3>
+        <div class="per-course" id="perCourse"></div>
       </div>
     </div>
+  </section>
 
-  </div>
-</section>
+  <section id="reviews">
+    <span class="label">التعليقات</span>
+    <h2 class="sec-title">كلمات من <em>المتدربين</em></h2>
+    <p class="sec-sub">انطباعات من حضروا الدورات وطبّقوا ما تعلموه.</p>
+    <div class="sample-note" id="sampleNote">أرقام وتعليقات تجريبية، استبدلها بآراء المتدربين الحقيقية</div>
+    <div class="t-grid" id="tGrid"></div>
+  </section>
 
-<section id="projects">
-  <span class="label">// Projects</span>
-  <h2 class="sec-title">Selected <em>work</em></h2>
-  <p class="sec-sub">A few projects that show how I turn data into decisions across different industries.</p>
-  <div class="projects-list">
-    <div class="proj-row">
-      <div class="proj-num">01</div>
-      <div><div class="proj-name">Sales Dashboard</div><div class="proj-desc">Created interactive dashboards for sales teams to track revenue growth and KPIs.</div></div>
-      <div class="proj-tag">Power BI · Sales</div>
-      <div class="proj-arrow">→</div>
+  <section id="projects">
+    <span class="label">المشاريع</span>
+    <h2 class="sec-title">أعمال <em>مختارة</em></h2>
+    <p class="sec-sub">مشاريع تُظهر كيف أحوّل البيانات إلى قرارات في قطاعات مختلفة.</p>
+    <div class="projects-list">
+      <div class="proj-row"><div class="proj-num num">01</div><div><div class="proj-name">لوحة المبيعات</div><div class="proj-desc">لوحات تفاعلية لفرق المبيعات لمتابعة نمو الإيرادات ومؤشرات الأداء.</div></div><div class="proj-tag">Power BI · مبيعات</div><svg class="proj-arrow" height="22"><use href="#i-arrow"/></svg></div>
+      <div class="proj-row"><div class="proj-num num">02</div><div><div class="proj-name">تحليل القطاع الصحي</div><div class="proj-desc">تحليل بيانات المرضى والعلاج لتحسين أداء المستشفى.</div></div><div class="proj-tag">Excel · صحة</div><svg class="proj-arrow" height="22"><use href="#i-arrow"/></svg></div>
+      <div class="proj-row"><div class="proj-num num">03</div><div><div class="proj-name">تحليلات الموارد البشرية</div><div class="proj-desc">لوحات لمتابعة أداء الموظفين والتوظيف والاحتفاظ بالكفاءات.</div></div><div class="proj-tag">Power BI · موارد بشرية</div><svg class="proj-arrow" height="22"><use href="#i-arrow"/></svg></div>
     </div>
-    <div class="proj-row">
-      <div class="proj-num">02</div>
-      <div><div class="proj-name">Healthcare Analysis</div><div class="proj-desc">Analyzed patient and treatment data to optimize hospital performance.</div></div>
-      <div class="proj-tag">Excel · Healthcare</div>
-      <div class="proj-arrow">→</div>
-    </div>
-    <div class="proj-row">
-      <div class="proj-num">03</div>
-      <div><div class="proj-name">HR Analytics</div><div class="proj-desc">Built HR dashboards to track employee performance, hiring, and retention.</div></div>
-      <div class="proj-tag">Power BI · HR</div>
-      <div class="proj-arrow">→</div>
-    </div>
-  </div>
-</section>
+  </section>
 
-<section id="contact">
-  <div class="contact-box">
-    <h2>Let's work together</h2>
-    <p>Have data that needs a clear story? Reach out through any of these channels.</p>
-    <div class="social-row">
-      <a href="mailto:Wafadakheel@gmail.com">Email</a>
-      <a href="https://www.linkedin.com/in/wafa-dakheel-58173991/" target="_blank">LinkedIn</a>
-      <a href="https://www.kaggle.com/wafasstudyblr/code" target="_blank">Kaggle</a>
-      <a href="https://www.upwork.com/services/product/development-it-data-analysis-with-excel-and-power-bi-1750559983712051200" target="_blank">Upwork</a>
+  <section id="contact">
+    <div class="contact-box">
+      <h2>لنعمل معًا</h2>
+      <p>لديك بيانات تحتاج إلى قصة واضحة؟ تواصل معي عبر أي قناة.</p>
+      <div class="social-row">
+        <a href="https://www.linkedin.com/in/wafa-dakheel-58173991/" target="_blank" rel="noopener">لينكدإن</a>
+        <a href="https://www.kaggle.com/wafasstudyblr/code" target="_blank" rel="noopener">Kaggle</a>
+        <a href="https://www.upwork.com/services/product/development-it-data-analysis-with-excel-and-power-bi-1750559983712051200" target="_blank" rel="noopener">Upwork</a>
+      </div>
+      <div class="mail">Wafadakheel@gmail.com</div>
     </div>
-  </div>
-</section>
+  </section>
 
-<footer>© 2026 Wafa Dakheel — all rights reserved</footer>
+  <footer>© 2026 وفاء دخيل. جميع الحقوق محفوظة</footer>
+</div>
 
-</body>
-</html>
+<script>
+/* ====== عدّلي هذه البيانات فقط ======
+   rating: تقييم من 5 | satisfaction: نسبة الرضا | trainees: عدد المتدربين | reviews: عدد التقييمات */
+var SAMPLE_DATA = true; // اجعلها false بعد إدخال أرقامك وتعليقاتك الحقيقية لإخفاء ملاحظة "تجريبية"
+var COURSES = [
+  {id:'excel', tool:'Excel', icon:'i-excel', tone:'pink', title:'التحليل الاحترافي للبيانات باستخدام Excel',
+   topics:['مقدمة في تحليل البيانات','فهم مفاهيم البيانات الضخمة وأنواعها','التحليل الاستكشافي للبيانات (EDA)','أدوات Excel: الدوال والجداول المحورية والمخططات','تحليل الارتباط بين المتغيرات'],
+   rating:4.9, satisfaction:98, trainees:420, reviews:156, meta:['مجاني · مباشر عبر Zoom','مكتبة الملك فهد العامة، جدة']},
+  {id:'powerbi', tool:'Power BI', icon:'i-bi', tone:'sky', title:'مهارات تحليل البيانات باستخدام Power BI',
+   topics:['مقدمة في Power BI ومكوناته','الاتصال بالبيانات واستيرادها','استكشاف البيانات وتنظيفها بـ Power Query','نمذجة البيانات وبناء العلاقات','أساسيات DAX','مشروع تطبيقي متكامل'],
+   rating:4.8, satisfaction:96, trainees:380, reviews:141, meta:['مجاني · مباشر عبر Zoom','مكتبة الملك فهد العامة، جدة']},
+  {id:'reports', tool:'Excel', icon:'i-story', tone:'sky', title:'إعداد التقارير باستخدام Excel',
+   topics:['تنظيم البيانات في Excel لأغراض التقارير','تحليل البيانات بأدوات Excel','بناء تقارير واضحة واحترافية','المخططات ولوحات المعلومات','أتمتة التقارير لتوفير الوقت والجهد'],
+   rating:4.9, satisfaction:97, trainees:310, reviews:118, meta:['مجاني · مباشر عبر Zoom','مكتبة الملك فهد العامة، جدة']},
+  {id:'stats', tool:'Python', icon:'i-py', tone:'pink', title:'الإحصاء لعلم البيانات والذكاء الاصطناعي',
+   topics:['الإحصاء الذي يقوم عليه علم البيانات والذكاء الاصطناعي','كيف تجعل الأرقام «تتحدث» وتقود قرارات ذكية','تحليل معمّق للبيانات','الأسس الرياضية لخوارزميات الذكاء الاصطناعي','تمارين وبنك مشاريع و25 مهمة تطبيقية'],
+   rating:4.7, satisfaction:94, trainees:260, reviews:87, meta:['ذاتي الإيقاع · مسار مهني','من إعداد وفاء دخيل']}
+];
+var DIST = [{s:5,p:82},{s:4,p:14},{s:3,p:3},{s:2,p:1},{s:1,p:0}];
+var REVIEWS = [
+  {name:'ريم العتيبي', role:'محاسبة', course:'Excel', stars:5, tone:'p', text:'كنت أقضي ساعات على تقارير الشهر، وبعد الدورة صرت أنجزها في دقائق. الشرح مرتب والأمثلة من الواقع.'},
+  {name:'نورة الغامدي', role:'أخصائية موارد بشرية', course:'Power BI', stars:5, tone:'s', text:'أول مرة أفهم DAX بدون خوف. المشروع التطبيقي في النهاية جعلني أبني لوحتي الأولى بنفسي.'},
+  {name:'محمد الزهراني', role:'مشرف مبيعات', course:'Excel', stars:5, tone:'p', text:'أسلوب وفاء بسيط ومباشر، وكل مفهوم يأتي معه تطبيق. أنصح بها لكل من يتعامل مع الأرقام.'},
+  {name:'سارة القحطاني', role:'طالبة علوم بيانات', course:'الإحصاء', stars:5, tone:'s', text:'ربطت الدورة بين الإحصاء والذكاء الاصطناعي بطريقة لم أجدها في الجامعة. بنك المشاريع مفيد جدًا.'},
+  {name:'هند باوزير', role:'منسقة مشاريع', course:'التقارير', stars:5, tone:'p', text:'تعلمت أن أرتب بياناتي قبل أن أحللها، وهذا وحده غيّر شكل تقاريري أمام الإدارة.'},
+  {name:'عبدالله الشهري', role:'محلل مبتدئ', course:'Power BI', stars:4, tone:'s', text:'محتوى غني ومنظم. تمنيت لو زادت ساعات التطبيق، لكن المشروع الختامي كان ممتازًا.'}
+];
+
+(function(){
+  var STAR='<svg viewBox="0 0 24 24" style="color:var(--star)"><use href="#i-star"/></svg>';
+  var STAR_OFF='<svg viewBox="0 0 24 24" style="color:var(--line)"><use href="#i-star"/></svg>';
+  function stars(n){var h='',i;for(i=1;i<=5;i++){h+=(n>=i-0.25)?STAR:STAR_OFF;}return h;}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+
+  var totalReviews=0,totalTrainees=0,wr=0,ws=0;
+  COURSES.forEach(function(c){totalReviews+=c.reviews;totalTrainees+=c.trainees;wr+=c.rating*c.reviews;ws+=c.satisfaction*c.reviews;});
+  var avg=(wr/totalReviews), sat=Math.round(ws/totalReviews);
+
+  document.getElementById('avgNum').textContent=avg.toFixed(1);
+  document.getElementById('ringNum').textContent=sat+'%';
+  document.getElementById('heroStars').innerHTML=stars(avg);
+  document.getElementById('reviewTotal').textContent=totalReviews+' تقييم';
+  var circ=2*Math.PI*52;
+  requestAnimationFrame(function(){setTimeout(function(){document.getElementById('ringVal').style.strokeDashoffset=circ*(1-sat/100);},120);});
+
+  document.getElementById('strip').innerHTML=
+    '<div><b class="num">'+sat+'<sup>%</sup></b><span>معدل رضا المتدربين</span></div>'+
+    '<div><b class="num">'+avg.toFixed(1)+'<sup>/5</sup></b><span>متوسط التقييم</span></div>'+
+    '<div><b class="num">'+totalTrainees+'<sup>+</sup></b><span>متدرب ومتدربة</span></div>'+
+    '<div><b class="num">'+COURSES.length+'</b><span>دورات تدريبية</span></div>';
+
+  /* filters */
+  var tools=['الكل'];COURSES.forEach(function(c){if(tools.indexOf(c.tool)<0)tools.push(c.tool);});
+  var fEl=document.getElementById('filters');
+  fEl.innerHTML=tools.map(function(t,i){return '<button type="button" class="chip" data-t="'+esc(t)+'" aria-pressed="'+(i===0)+'">'+esc(t)+'</button>';}).join('');
+
+  /* courses */
+  var grid=document.getElementById('coursesGrid');
+  grid.innerHTML=COURSES.map(function(c){
+    return '<article class="course-card" data-t="'+esc(c.tool)+'">'+
+      '<div class="course-top t-'+c.tone+'"><svg class="bgmark"><use href="#'+c.icon+'"/></svg><div class="big-ic"><svg><use href="#'+c.icon+'"/></svg></div><span class="tag">'+esc(c.tool)+'</span></div>'+
+      '<div class="course-body"><h3>'+esc(c.title)+'</h3>'+
+      '<div class="rate-line"><span class="stars">'+stars(c.rating)+'</span><b class="num">'+c.rating.toFixed(1)+'</b><span class="num">('+c.reviews+' تقييم)</span></div>'+
+      '<ul class="topics">'+c.topics.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul>'+
+      '<div class="sat"><div class="sat-head"><span>رضا المتدربين</span><b class="num">'+c.satisfaction+'%</b></div><div class="meter"><i data-w="'+c.satisfaction+'"></i></div>'+
+      '<div class="meta"><span class="num">'+c.trainees+' متدرب</span>'+c.meta.map(function(m){return '<span>'+esc(m)+'</span>';}).join('')+'</div></div>'+
+      '</div></article>';
+  }).join('');
+
+  fEl.addEventListener('click',function(e){
+    var b=e.target.closest('.chip');if(!b)return;
+    var t=b.getAttribute('data-t');
+    Array.prototype.forEach.call(fEl.children,function(x){x.setAttribute('aria-pressed',x===b);});
+    Array.prototype.forEach.call(grid.children,function(card){card.hidden=!(t==='الكل'||card.getAttribute('data-t')===t);});
+  });
+
+  /* distribution */
+  document.getElementById('dist').innerHTML=DIST.map(function(d){
+    return '<div class="dist-row"><span class="n num">'+d.s+'<svg viewBox="0 0 24 24" style="color:var(--star)"><use href="#i-star"/></svg></span><span class="tr"><i data-w="'+d.p+'"></i></span><span class="p num">'+d.p+'%</span></div>';
+  }).join('');
+
+  document.getElementById('perCourse').innerHTML=COURSES.map(function(c){
+    return '<div class="pc-row"><div class="top"><span>'+esc(c.title)+'</span><span class="num">'+c.satisfaction+'%</span></div><div class="meter"><i data-w="'+c.satisfaction+'"></i></div></div>';
+  }).join('');
+
+  /* reviews */
+  document.getElementById('tGrid').innerHTML=REVIEWS.map(function(r){
+    return '<figure class="t-card"><svg class="q"><use href="#i-quote"/></svg><div class="stars">'+stars(r.stars)+'</div><p>'+esc(r.text)+'</p>'+
+      '<figcaption class="who"><span class="av '+(r.tone==='s'?'s':'')+'">'+esc(r.name.charAt(0))+'</span><span><b>'+esc(r.name)+'</b><small>'+esc(r.role)+'</small></span><span class="ctag">'+esc(r.course)+'</span></figcaption></figure>';
+  }).join('');
+  if(!SAMPLE_DATA){document.getElementById('sampleNote').hidden=true;}
+
+  /* animate bars when visible, and show at rest if observer unavailable */
+  var bars=document.querySelectorAll('[data-w]');
+  function fill(el){el.style.width=el.getAttribute('data-w')+'%';}
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){fill(e.target);io.unobserve(e.target);}});},{threshold:.2});
+    bars.forEach(function(b){io.observe(b);});
+    setTimeout(function(){bars.forEach(function(b){if(!b.style.width)fill(b);});},2500);
+  }else{bars.forEach(fill);}
+
+  /* theme toggle */
+  var root=document.documentElement;
+  document.getElementById('themeBtn').addEventListener('click',function(){
+    var dark=root.getAttribute('data-theme')==='dark'||(!root.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);
+    root.setAttribute('data-theme',dark?'light':'dark');
+  });
+})();
+</script>
